@@ -1,0 +1,34 @@
+# 跨模态配准挑战赛 —— Python 依赖（Python 3.11）
+#
+# ⚠️ 必须分两步装！不要一条 pip install -r 完事。
+#
+# 第 1 步：建环境
+#   conda create -n xmodal python=3.11 -y
+#   conda activate xmodal
+#
+# 第 2 步：
+#   pip install -r code/requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+#   pip install torch==2.9.1 torchvision --index-url https://download.pytorch.org/whl/cu126
+#
+# 🔴 为什么第 2 条单独写：
+#    Windows 下 PyPI（以及清华等镜像）提供的 torch 是 **CPU 版**（装完是 2.x.x+cpu），
+#    CUDA 版只在 PyTorch 官方源上。只装第 1 条的话，torch.cuda.is_available() 会是 False。
+#    装完务必验证：python tmp/_env_check.py
+#
+# --- 数值与 IO ---
+numpy>=1.26,<3
+scipy>=1.11
+nibabel>=5.2
+
+# --- 医学影像 ---
+SimpleITK>=2.3            # 经典配准（B样条+MI）、NIfTI IO、形变场 warp
+monai>=1.3                # 医学影像深度学习（数据增强、损失、网络、指标）
+
+# --- 分析与可视化 ---
+pandas>=2.2
+matplotlib>=3.8
+tqdm>=4.66
+
+# --- 深度学习（版本在下面单独指定，见文件开头的第 2 步）---
+# torch==2.9.1            # CUDA 12.6 版，适配 RTX 4060 (sm_89)
+# torchvision

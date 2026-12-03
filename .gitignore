@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+third_party/_download/
+third_party/voxelmorph_v0.2/data/*.npz
+third_party/lapirn_ref/LapIRN-master/Data/*.nii
+third_party/lapirn_ref/LapIRN-master/Model/*.pth
+06_tmp/
+exp_i5_weakaug/
+*.pt
+*.pth
